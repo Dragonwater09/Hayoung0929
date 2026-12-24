@@ -153,7 +153,7 @@ function draw(){
   if(st==='title'){txt('4번타자 송토리',W/2,190,64,'#ffd54a');txt('60초 동안 배팅머신이 쏘는 공을 받아치세요.',W/2,245,24);
    txt('마우스 클릭으로 배팅하세요',W/2,288,21,'#cfe6f7');
    txt('929,000점을 넘겨보세요',W/2,322,21,'#cfe6f7');txt('탭해서 시작',W/2,400,34)}
-  else if(st==='pick')drawPick();else{txt('경기 종료',W/2,170,56,'#ffd54a');txt('최종 점수 '+score.toLocaleString('en-US'),W/2,240,42,'#fff');txt('홈런 '+hr+' · 안타 '+hits+' · MISS '+miss+' · 최장 '+(best|0)+'m',W/2,290,22,'#6fb4ff');if(bonus){txt('두현썜의 축복',W/2,332,24,'#ffd54a');txt('보너스 '+bonus+'점',W/2,366,28,'#ffd54a')}txt('탭해서 다시 도전',W/2,420,30)}}
+  else if(st==='pick')drawPick();else{txt('경기 종료',W/2,170,56,'#ffd54a');txt('최종 점수 '+score.toLocaleString('en-US'),W/2,240,42,'#fff');txt('홈런 '+hr+' · 안타 '+hits+' · MISS '+miss+' · 최장 '+(best|0)+'m',W/2,290,22,'#6fb4ff');if(bonus){txt('두현쌤의 축복',W/2,332,24,'#ffd54a');txt('보너스 '+bonus+'점',W/2,366,28,'#ffd54a')}txt('탭해서 다시 도전',W/2,420,30)}}
 }
 C.addEventListener('pointerdown',e=>{try{if(AC&&AC.state==='suspended')AC.resume()}catch(er){}const r=C.getBoundingClientRect();if(st==='pick'){const x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;mx=x;my=y;TEAMS.forEach((t,i)=>{if(inCell(i,x,y)){pickT=t;reset()}});return}if(st==='play'){const x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(x>W-132&&x<W-12&&y>H-46&&y<H-10){endNow();return}}swing(Math.max(300,Math.min(460,(e.clientY-r.top)*H/r.height)))});
 C.addEventListener('pointermove',e=>{const r=C.getBoundingClientRect();mx=(e.clientX-r.left)*W/r.width;my=(e.clientY-r.top)*H/r.height;swY=Math.max(300,Math.min(460,(e.clientY-r.top)*H/r.height))});
