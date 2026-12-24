@@ -73,7 +73,7 @@ function sim(v,th,f){let x=0,y=1.2,vx=v*Math.cos(th)*f,vy=v*Math.sin(th),h=false
  return{hr:h,wall:w,dist:x}}
 function showPop(t,c,s){pop={t,c,s,age:0}}
 function swing(y){
- if(st==='title'||st==='over'){st='pick';return}if(st==='pick')return;
+ if(st==='title'){st='pick';return}if(st==='over'){st='title';pickT=null;return}if(st==='pick')return;
  if(y!=null)swY=y;
  if(!pitch||pitch.ph!=='fly'||swung)return;
  swung=true;swT=0;
